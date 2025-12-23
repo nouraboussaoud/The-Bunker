@@ -1,0 +1,217 @@
+.tournament-card {
+  background: linear-gradient(135deg, var(--color-bg-secondary), var(--color-bg-tertiary));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.tournament-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 217, 255, 0.1),
+    transparent
+  );
+  transition: left 0.6s;
+  z-index: 1;
+}
+
+.tournament-card:hover::before {
+  left: 100%;
+}
+
+.tournament-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--color-primary);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px var(--color-primary-glow),
+    inset 0 0 20px rgba(0, 217, 255, 0.05);
+}
+
+.tournament-banner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-bg-tertiary), var(--color-bg-elevated));
+}
+
+.tournament-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(10, 14, 26, 0.8) 100%
+  );
+  z-index: 1;
+}
+
+.tournament-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+  filter: brightness(0.8);
+}
+
+.tournament-banner-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-bg-tertiary), var(--color-bg-elevated));
+  color: var(--color-text-tertiary);
+}
+
+.tournament-card:hover .tournament-banner img {
+  transform: scale(1.15) rotate(2deg);
+  filter: brightness(1);
+}
+
+.tournament-status {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.status-open {
+  background: rgba(0, 255, 136, 0.2);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent-glow);
+}
+
+.status-progress {
+  background: rgba(0, 217, 255, 0.2);
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+.status-completed {
+  background: rgba(255, 0, 255, 0.2);
+  border: 1px solid var(--color-secondary);
+  color: var(--color-secondary);
+  box-shadow: 0 0 10px var(--color-secondary-glow);
+}
+
+.status-upcoming {
+  background: rgba(255, 170, 0, 0.2);
+  border: 1px solid var(--color-warning);
+  color: var(--color-warning);
+}
+
+.tournament-content {
+  padding: 1.5rem;
+}
+
+.tournament-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.03em;
+  transition: color var(--transition-fast);
+}
+
+.tournament-card:hover .tournament-title {
+  color: var(--color-primary);
+  text-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+.tournament-game {
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.tournament-description {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tournament-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.info-item svg {
+  color: var(--color-primary);
+}
+
+.tournament-glow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  box-shadow: 0 0 20px var(--color-primary-glow);
+  animation: shimmer 3s linear infinite;
+}
+
+.tournament-card:hover .tournament-glow {
+  opacity: 1;
+  height: 6px;
+}
+
+@media (max-width: 768px) {
+  .tournament-banner {
+    height: 150px;
+  }
+
+  .tournament-content {
+    padding: 1rem;
+  }
+
+  .tournament-title {
+    font-size: 1.25rem;
+  }
+}

@@ -1,0 +1,372 @@
+.leaderboard {
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.leaderboard.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(0, 112, 243, 0.1);
+  border-top-color: #0070f3;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.page-header {
+  margin-bottom: 3rem;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+}
+
+/* Podium */
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  padding: 2rem;
+}
+
+.podium-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.podium-item:hover {
+  transform: translateY(-10px);
+}
+
+.podium-item.first {
+  order: 2;
+}
+
+.podium-item.second {
+  order: 1;
+}
+
+.podium-item.third {
+  order: 3;
+}
+
+.podium-rank {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.podium-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.podium-item.first .podium-avatar {
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #000;
+}
+
+.podium-item.second .podium-avatar {
+  background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+  color: #000;
+}
+
+.podium-item.third .podium-avatar {
+  background: linear-gradient(135deg, #cd7f32, #e6a75d);
+  color: #000;
+}
+
+.podium-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.podium-points {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0070f3, #00d9ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.podium-base {
+  width: 200px;
+  padding: 2rem 1rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  border-radius: 12px 12px 0 0;
+  position: relative;
+}
+
+.podium-item.first .podium-base {
+  height: 200px;
+  background: linear-gradient(180deg, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.1));
+  border: 2px solid rgba(255, 215, 0, 0.5);
+}
+
+.podium-item.second .podium-base {
+  height: 150px;
+  background: linear-gradient(180deg, rgba(192, 192, 192, 0.3), rgba(192, 192, 192, 0.1));
+  border: 2px solid rgba(192, 192, 192, 0.5);
+}
+
+.podium-item.third .podium-base {
+  height: 120px;
+  background: linear-gradient(180deg, rgba(205, 127, 50, 0.3), rgba(205, 127, 50, 0.1));
+  border: 2px solid rgba(205, 127, 50, 0.5);
+}
+
+/* Leaderboard Table */
+.leaderboard-table {
+  background: rgba(10, 14, 39, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 112, 243, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.leaderboard-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.leaderboard-table thead {
+  background: rgba(0, 112, 243, 0.1);
+}
+
+.leaderboard-table th {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(0, 112, 243, 0.2);
+}
+
+.leaderboard-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.leaderboard-table tbody tr:hover {
+  background: rgba(0, 112, 243, 0.1);
+}
+
+.leaderboard-table tbody tr.gold {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), transparent);
+}
+
+.leaderboard-table tbody tr.silver {
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), transparent);
+}
+
+.leaderboard-table tbody tr.bronze {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), transparent);
+}
+
+.leaderboard-table td {
+  padding: 1.25rem 1rem;
+  color: white;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  padding: 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.rank-badge.gold {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 215, 0, 0.1));
+  color: #ffd700;
+}
+
+.rank-badge.silver {
+  background: linear-gradient(135deg, rgba(192, 192, 192, 0.3), rgba(192, 192, 192, 0.1));
+  color: #c0c0c0;
+}
+
+.rank-badge.bronze {
+  background: linear-gradient(135deg, rgba(205, 127, 50, 0.3), rgba(205, 127, 50, 0.1));
+  color: #cd7f32;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.player-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0070f3, #00d9ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.player-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: white;
+}
+
+.player-email {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.points-cell,
+.stat-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.points-cell svg {
+  color: #00d9ff;
+}
+
+.stat-cell svg {
+  color: #0070f3;
+}
+
+.points-value {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #00d9ff;
+}
+
+.ratio-cell {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ratio-bar {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 100px;
+}
+
+.ratio-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0070f3, #00d9ff);
+  transition: width 0.3s ease;
+  border-radius: 4px;
+}
+
+.ratio-text {
+  font-weight: 600;
+  min-width: 45px;
+  text-align: right;
+}
+
+.tournaments-count {
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem !important;
+}
+
+.empty-state svg {
+  margin-bottom: 1rem;
+  opacity: 0.5;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.empty-state p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .podium {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .podium-item {
+    order: unset !important;
+  }
+
+  .leaderboard-table {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .player-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .player-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ratio-bar {
+    min-width: 60px;
+  }
+}

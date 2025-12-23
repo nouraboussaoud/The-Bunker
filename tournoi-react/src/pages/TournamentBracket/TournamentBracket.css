@@ -1,0 +1,165 @@
+.tournament-bracket-page {
+  padding: 24px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e1a 0%, #151b2e 100%);
+}
+
+.tournament-bracket-page.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.spinner-icon {
+  animation: spin 2s linear infinite;
+  color: #00d9ff;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid rgba(0, 217, 255, 0.3);
+}
+
+.btn-back {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: rgba(0, 217, 255, 0.1);
+  border: 2px solid rgba(0, 217, 255, 0.3);
+  border-radius: 8px;
+  color: #00d9ff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+  background: rgba(0, 217, 255, 0.2);
+  border-color: rgba(0, 217, 255, 0.5);
+  transform: translateX(-4px);
+}
+
+.header-info h1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffb800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.generate-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.info-card {
+  background: linear-gradient(135deg, rgba(20, 30, 50, 0.9) 0%, rgba(15, 22, 35, 0.9) 100%);
+  border: 2px solid rgba(0, 217, 255, 0.3);
+  border-radius: 16px;
+  padding: 48px;
+  max-width: 500px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.info-card svg {
+  color: #00d9ff;
+}
+
+.info-card h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #00d9ff;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.info-card p {
+  font-size: 16px;
+  color: #8a92a6;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.btn-generate {
+  padding: 16px 40px;
+  background: linear-gradient(135deg, #00d9ff 0%, #0080ff 100%);
+  border: none;
+  border-radius: 10px;
+  color: #0a0e1a;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 217, 255, 0.4);
+}
+
+.btn-generate:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(0, 217, 255, 0.6);
+}
+
+.btn-generate:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .tournament-bracket-page {
+    padding: 16px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .header-info h1 {
+    font-size: 20px;
+  }
+
+  .info-card {
+    padding: 32px 24px;
+  }
+
+  .info-card h3 {
+    font-size: 20px;
+  }
+
+  .btn-generate {
+    padding: 14px 32px;
+    font-size: 16px;
+  }
+}

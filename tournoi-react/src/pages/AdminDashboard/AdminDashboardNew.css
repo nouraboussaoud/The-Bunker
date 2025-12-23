@@ -1,0 +1,518 @@
+/* Admin Dashboard - Command Center Theme */
+.admin-dashboard {
+  max-width: 1600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Scanline Effect for Admin */
+.admin-dashboard::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 217, 255, 0.03) 0px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+}
+
+.admin-dashboard.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+/* Modern Stats Grid - Command Center Style */
+.stats-grid-modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.stat-card-modern {
+  background: linear-gradient(135deg, rgba(14, 18, 36, 0.95), rgba(20, 24, 40, 0.9));
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(0, 217, 255, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  animation: slideIn 0.6s ease forwards;
+  opacity: 0;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(0, 217, 255, 0.1);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-card-modern:nth-child(1) { animation-delay: 0.1s; }
+.stat-card-modern:nth-child(2) { animation-delay: 0.2s; }
+.stat-card-modern:nth-child(3) { animation-delay: 0.3s; }
+.stat-card-modern:nth-child(4) { animation-delay: 0.4s; }
+
+.stat-card-modern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  box-shadow: 0 0 20px currentColor;
+}
+
+.stat-card-modern.primary::before {
+  background: linear-gradient(90deg, #0070f3, #00d9ff);
+}
+
+.stat-card-modern.success::before {
+  background: linear-gradient(90deg, #00ff88, #00d9ff);
+}
+
+.stat-card-modern.info::before {
+  background: linear-gradient(90deg, #00d9ff, #ff00ff);
+}
+
+.stat-card-modern.warning::before {
+  background: linear-gradient(90deg, #ff00ff, #ff0066);
+}
+
+.stat-card-modern::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+.stat-card-modern:hover::before {
+  opacity: 1;
+}
+
+.stat-card-modern:hover::after {
+  opacity: 1;
+}
+
+.stat-card-modern:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(0, 217, 255, 0.6);
+  box-shadow: 
+    0 12px 40px rgba(0, 217, 255, 0.3),
+    0 0 30px rgba(0, 217, 255, 0.2),
+    inset 0 1px 0 rgba(0, 217, 255, 0.3);
+}
+
+.stat-icon-modern {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+  border: 2px solid rgba(0, 217, 255, 0.3);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.stat-card-modern.primary .stat-icon-modern {
+  background: linear-gradient(135deg, rgba(0, 112, 243, 0.2), rgba(0, 217, 255, 0.2));
+  color: #00d9ff;
+  box-shadow: 0 8px 24px rgba(0, 112, 243, 0.3);
+}
+
+.stat-card-modern.success .stat-icon-modern {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 217, 255, 0.2));
+  color: #00ff88;
+  box-shadow: 0 8px 24px rgba(0, 255, 136, 0.3);
+}
+
+.stat-card-modern.info .stat-icon-modern {
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(255, 0, 255, 0.2));
+  color: #00d9ff;
+  box-shadow: 0 8px 24px rgba(0, 217, 255, 0.3);
+}
+
+.stat-card-modern.warning .stat-icon-modern {
+  background: linear-gradient(135deg, rgba(255, 0, 255, 0.2), rgba(255, 0, 102, 0.2));
+  color: #ff00ff;
+  box-shadow: 0 8px 24px rgba(255, 0, 255, 0.3);
+}
+
+.stat-content {
+  margin-bottom: 1rem;
+}
+
+.stat-value {
+  font-size: 3rem;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  background: linear-gradient(135deg, #fff, rgba(0, 217, 255, 0.9));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+}
+
+.stat-progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0070f3, #00d9ff);
+  border-radius: 2px;
+  animation: progressFill 1.5s ease-out forwards;
+  transform-origin: left;
+}
+
+@keyframes progressFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Quick Actions Panel - Command Center Style */
+.quick-actions-panel,
+.tournaments-panel {
+  background: linear-gradient(135deg, rgba(14, 18, 36, 0.95), rgba(20, 24, 40, 0.9));
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(0, 217, 255, 0.2);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(0, 217, 255, 0.1);
+}
+
+.panel-title {
+  font-size: 1.75rem;
+  color: white;
+  margin-bottom: 1.5rem;
+  font-weight: 900;
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #fff, rgba(0, 217, 255, 0.9));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.view-all-btn {
+  padding: 0.875rem 1.75rem;
+  background: linear-gradient(135deg, rgba(0, 112, 243, 0.3), rgba(0, 217, 255, 0.2));
+  color: #00d9ff;
+  border: 2px solid rgba(0, 217, 255, 0.4);
+  border-radius: 10px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+}
+
+.view-all-btn:hover {
+  background: linear-gradient(135deg, rgba(0, 112, 243, 0.5), rgba(0, 217, 255, 0.3));
+  border-color: rgba(0, 217, 255, 0.6);
+  transform: translateX(5px);
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.4);
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.action-card.create::before {
+  background: linear-gradient(180deg, #0070f3, #00d9ff);
+}
+
+.action-card.manage::before {
+  background: linear-gradient(180deg, #00ff88, #00d9ff);
+}
+
+.action-card.users::before {
+  background: linear-gradient(180deg, #ff00ff, #ff0066);
+}
+
+.action-card:hover {
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 217, 255, 0.4);
+}
+
+.action-card:hover::before {
+  opacity: 1;
+}
+
+.action-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.action-card.create .action-icon {
+  background: linear-gradient(135deg, rgba(0, 112, 243, 0.2), rgba(0, 217, 255, 0.2));
+  color: #00d9ff;
+}
+
+.action-card.manage .action-icon {
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 217, 255, 0.2));
+  color: #00ff88;
+}
+
+.action-card.users .action-icon {
+  background: linear-gradient(135deg, rgba(255, 0, 255, 0.2), rgba(255, 0, 102, 0.2));
+  color: #ff00ff;
+}
+
+.action-text h3 {
+  color: white;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.action-text p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+}
+
+/* Tournaments List */
+.tournaments-list-modern {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tournament-item-modern {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.tournament-item-modern:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 217, 255, 0.3);
+  transform: translateX(5px);
+}
+
+.tournament-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.tournament-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(0, 112, 243, 0.2), rgba(0, 217, 255, 0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00d9ff;
+}
+
+.tournament-title {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.tournament-meta {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+}
+
+.tournament-stats-inline {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.stat-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge-modern {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.status-badge-modern.registration_open {
+  background: rgba(0, 255, 136, 0.2);
+  color: #00ff88;
+  border: 1px solid #00ff88;
+}
+
+.status-badge-modern.in_progress {
+  background: rgba(0, 217, 255, 0.2);
+  color: #00d9ff;
+  border: 1px solid #00d9ff;
+}
+
+.status-badge-modern.completed {
+  background: rgba(128, 128, 128, 0.2);
+  color: #999;
+  border: 1px solid #666;
+}
+
+.tournament-actions-inline {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn-small {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: white;
+}
+
+.action-btn-small.view {
+  background: linear-gradient(135deg, #0070f3, #00d9ff);
+}
+
+.action-btn-small.draw {
+  background: linear-gradient(135deg, #ff00ff, #ff0066);
+}
+
+.action-btn-small:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 4px 16px rgba(0, 112, 243, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats-grid-modern {
+    grid-template-columns: 1fr;
+  }
+  
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tournament-item-modern {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .tournament-stats-inline,
+  .tournament-actions-inline {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
